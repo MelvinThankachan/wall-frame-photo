@@ -3,14 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
 import { useRef } from "react";
 
-type AnimatedThemeTogglerProps = React.ComponentProps<typeof Button> & {
+type ThemeSwitcherProps = React.ComponentProps<typeof Button> & {
   duration?: number;
 };
 
-const AnimatedThemeToggler = ({
-  duration = 400,
-  ...props
-}: AnimatedThemeTogglerProps) => {
+const ThemeSwitcher = ({ duration = 400, ...props }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useTheme();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -21,7 +18,10 @@ const AnimatedThemeToggler = ({
       const newTheme = theme === "dark" ? "light" : "dark";
       setTheme(newTheme);
     };
-    if (!document.startViewTransition) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!document.startViewTransition || prefersReducedMotion) {
       updateNewTheme();
       return;
     }
@@ -71,4 +71,4 @@ const AnimatedThemeToggler = ({
   );
 };
 
-export default AnimatedThemeToggler;
+export default ThemeSwitcher;
