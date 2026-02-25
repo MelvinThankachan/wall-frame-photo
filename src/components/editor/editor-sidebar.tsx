@@ -17,44 +17,15 @@ import {
 import { Button } from "@/components/ui/button";
 import WallContainer from "@/components/editor/wall-container";
 import AnimatedThemeToggler from "@/components/ui/animated-theme-toggler";
-
+import useSelectedWallStore from "@/store/wall-store";
+import { walls, frames, photos } from "@/lib/data";
 type EditorSidebarProps = React.ComponentProps<typeof Sidebar>;
 
-const walls = [
-  {
-    id: "wall-1",
-    name: "brown brick wall",
-    imageUrl: "/images/walls/brown-brick-wall.webp",
-  },
-  {
-    id: "wall-2",
-    name: "white brick wall",
-    imageUrl: "/images/walls/white-brick-wall.jpg",
-  },
-];
-
-const frames = [
-  {
-    id: "frame-1",
-    name: "modern black frame",
-    imageUrl: "/images/frames/photo-frame.svg",
-  },
-];
-
-const photos = [
-  {
-    id: "photo-1",
-    name: "Tiger looking camera",
-    imageUrl: "/images/photos/tiger-looking-with-open-mouth.jpg",
-  },
-  {
-    id: "photo-2",
-    name: "Tiger in nature",
-    imageUrl: "/images/photos/amazing-bengal-tiger-nature.jpg",
-  },
-];
-
 const EditorSidebar = (props: EditorSidebarProps) => {
+  const setSelectedWall = useSelectedWallStore(
+    (state) => state.setSelectedWall,
+  );
+
   const { toggleSidebar } = useSidebar();
   return (
     <Sidebar
@@ -77,8 +48,12 @@ const EditorSidebar = (props: EditorSidebarProps) => {
             <AccordionContent className="grid grid-cols-2 gap-2">
               {walls.map((wall) => (
                 <WallContainer
+                  onClick={() => {
+                    setSelectedWall(wall);
+                    console.log(wall);
+                  }}
                   key={wall.id}
-                  src={wall.imageUrl}
+                  src={wall.imageSrc}
                   alt={wall.name}
                   className="w-20 h-20"
                 />
@@ -91,7 +66,7 @@ const EditorSidebar = (props: EditorSidebarProps) => {
               {frames.map((frame) => (
                 <WallContainer
                   key={frame.id}
-                  src={frame.imageUrl}
+                  src={frame.imageSrc}
                   alt={frame.name}
                   className="w-20 h-20"
                 />
@@ -104,7 +79,7 @@ const EditorSidebar = (props: EditorSidebarProps) => {
               {photos.map((photo) => (
                 <WallContainer
                   key={photo.id}
-                  src={photo.imageUrl}
+                  src={photo.imageSrc}
                   alt={photo.name}
                   className="w-20 h-20"
                 />

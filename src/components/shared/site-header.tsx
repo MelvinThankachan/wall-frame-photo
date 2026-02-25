@@ -18,7 +18,7 @@ const SiteHeader = ({ className, ...props }: SiteHeaderProps) => {
       )}
       {...props}
     >
-      <div></div>
+      {/* <div></div> */}
       <div className="flex gap-10">
         <SparklesText
           duration={3}
@@ -26,7 +26,6 @@ const SiteHeader = ({ className, ...props }: SiteHeaderProps) => {
         >
           Wall Frame Photo
         </SparklesText>
-        {/* <h1 className="text-4xl md:text-5xl font-semibold">Wall Frame Photo</h1> */}
       </div>
       <div className="flex gap-4 items-center absolute right-4">
         <Button

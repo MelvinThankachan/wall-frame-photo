@@ -6,10 +6,10 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 const Page = () => {
   return (
     <div className="max-w-dvw overflow-hidden flex flex-col">
-      <SidebarProvider className="flex flex-col">
+      <SidebarProvider defaultOpen={false} className="flex flex-col">
         <SiteHeader />
-        <main className="flex flex-1">
-          <SidebarInset>
+        <main className="flex flex-1 min-w-0">
+          <SidebarInset className="min-w-0">
             <EditorCanvas />
           </SidebarInset>
           <EditorSidebar side="right" variant="floating" />
