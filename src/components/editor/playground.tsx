@@ -1,6 +1,8 @@
 
+import PhotoFrame from "@/components/editor/photo-frame";
 import { cn } from "@/lib/utils";
 import useSelectedWallStore from "@/store/wall-store";
+import type { FrameType } from "@/types/frame";
 import { useEffect, useRef, useState } from "react";
 import { Stage, Layer, Rect, Circle, Image } from "react-konva";
 import useImage from "use-image";
@@ -16,6 +18,15 @@ const PlayGround = ({ className, ...props }: PlayGroundProps) => {
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
   const selectedWall = useSelectedWallStore((state) => state.selectedWall);
+  const frame: FrameType = {
+    id: "1",
+    x: 100,
+    y: 100,
+    width: 200,
+    height: 250,
+    frameImgUrl: "",
+    frameStyle: "wooden"
+  }
 
 
   useEffect(() => {
@@ -83,13 +94,14 @@ const PlayGround = ({ className, ...props }: PlayGroundProps) => {
               height={wallImgHeight}
             />
           )}
-          <Circle
+          {/* <Circle
             x={VIRTUAL_CANVAS_WIDTH / 2}
             y={VIRTUAL_CANVAS_HEIGHT / 2}
             radius={50}
             fill="blue"
             draggable
-          />
+          /> */}
+          <PhotoFrame frame={frame} />
         </Layer>
       </Stage>
     </div>

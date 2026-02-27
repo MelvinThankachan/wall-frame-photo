@@ -19,11 +19,16 @@ import WallContainer from "@/components/editor/wall-container";
 import AnimatedThemeToggler from "@/components/ui/animated-theme-toggler";
 import useSelectedWallStore from "@/store/wall-store";
 import { walls, frames, photos } from "@/lib/data";
+import useSelectedPhotoStore from "@/store/photo-store";
 type EditorSidebarProps = React.ComponentProps<typeof Sidebar>;
 
 const EditorSidebar = (props: EditorSidebarProps) => {
   const setSelectedWall = useSelectedWallStore(
     (state) => state.setSelectedWall,
+  );
+
+  const setSelectedPhoto = useSelectedPhotoStore(
+    (state) => state.setSelectedPhoto,
   );
 
   const { toggleSidebar } = useSidebar();
@@ -50,7 +55,6 @@ const EditorSidebar = (props: EditorSidebarProps) => {
                 <WallContainer
                   onClick={() => {
                     setSelectedWall(wall);
-                    console.log(wall);
                   }}
                   key={wall.id}
                   src={wall.imageSrc}
@@ -78,6 +82,9 @@ const EditorSidebar = (props: EditorSidebarProps) => {
             <AccordionContent className="grid grid-cols-2 gap-2">
               {photos.map((photo) => (
                 <WallContainer
+                  onClick={() => {
+                    setSelectedPhoto(photo);
+                  }}
                   key={photo.id}
                   src={photo.imageSrc}
                   alt={photo.name}
